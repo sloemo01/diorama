@@ -1,9 +1,8 @@
 import assert from 'node:assert/strict';
 import { pathToFileURL } from 'node:url';
 import { readFile } from 'node:fs/promises';
-const modulePath = process.env.THREE_MODULE;
-if (!modulePath) throw new Error('Set THREE_MODULE to an existing Three.js ESM module path or URL');
-const THREE = await import(modulePath.startsWith('/') ? pathToFileURL(modulePath).href : modulePath);
+const modulePath = process.env.THREE_MODULE || process.env.THREE_MODULE_PATH;
+const THREE = await import(modulePath ? (modulePath.startsWith('/') ? pathToFileURL(modulePath).href : modulePath) : 'three');
 // Load as ESM even when the surrounding workspace has no package.json type.
 const source = await readFile(new URL('../templates/construction-kit.js', import.meta.url), 'utf8');
 const { createConstructionKit } = await import(`data:text/javascript;base64,${Buffer.from(source).toString('base64')}`);
