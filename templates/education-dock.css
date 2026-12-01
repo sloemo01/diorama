@@ -12,7 +12,7 @@
 .education-dock summary { cursor: pointer; min-height: 44px; display: list-item; align-content: center; }
 .education-dock [aria-current=step] { background: #18181b; color: #fafafa; }
 .education-dock output { display: block; font-variant-numeric: tabular-nums; }
-.education-dock ol { margin: .3rem 0; padding-left: 1.5rem; }
+.education-dock ol { margin: .3rem 0; padding-inline-start: 1.5rem; }
 .education-sr-only { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
 @media (max-width: 480px) { .education-dock { inset: auto .5rem .5rem; width: calc(100% - 1rem); padding: .65rem; font-size: 14px; } }
 @media (prefers-reduced-motion: reduce) { .education-dock *, .education-dock { scroll-behavior: auto; transition: none; animation: none; } }

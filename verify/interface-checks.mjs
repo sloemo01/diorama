@@ -1,8 +1,8 @@
 import assert from 'node:assert/strict';
 import { readFile } from 'node:fs/promises';
 import { pathToFileURL } from 'node:url';
-const source = process.env.THREE_MODULE || '/Users/apple/Desktop/monstertruck/node_modules/three/build/three.module.js';
-const THREE = await import(source.startsWith('file:') ? source : pathToFileURL(source).href);
+const source = process.env.THREE_MODULE || process.env.THREE_MODULE_PATH;
+const THREE = await import(source ? (source.startsWith('file:') ? source : pathToFileURL(source).href) : 'three');
 const helper = await readFile(new URL('../templates/interface-checks.js', import.meta.url), 'utf8');
 const { createInterfaceChecks } = await import(`data:text/javascript;base64,${Buffer.from(helper).toString('base64')}`);
 const c = createInterfaceChecks(THREE);
