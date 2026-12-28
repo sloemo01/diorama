@@ -92,18 +92,29 @@ record of what you searched.
 
 | Source | Licence | Notes |
 | --- | --- | --- |
+| [Horrd](https://horrd.com/models/data/) | CC0 | AI-assisted GLB props with dimensions and editable Blender sources. The manifest uses rounded millimetres. Check the imported bounds and leave room for movement. |
 | [Poly Haven](https://polyhaven.com) | CC0 | HDRIs, textures, models; the HDRI set is the fastest way to fix flat lighting |
 | [ambientCG](https://ambientcg.com) | CC0 | tiling PBR materials, HDRIs, some models |
 | [OpenGameArt](https://opengameart.org) | mixed | filter to CC0 / CC-BY; 3D section is thin but has good odd props |
 | [madjin/awesome-cc0](https://github.com/madjin/awesome-cc0) | index | a maintained list of CC0 sources when the usual four fail |
 
-**Searching them without a browser.** Three of the libraries have open APIs, so a
+**Searching them without a browser.** Several libraries publish open APIs or manifests, so a
 build can check them in a single command and read the licence back:
 
 ```bash
 # Sketchfab: downloadable + CC0 only, name and page printed for each hit
 curl -s "https://api.sketchfab.com/v3/search?type=models&downloadable=true&license=cc0&q=dragon&count=24" \
   | python3 -c "import json,sys;[print(r['name'],'|','https://sketchfab.com/models/'+r['uid']) for r in json.load(sys.stdin)['results']]"
+
+# Shortlist benches for a 1.5 m × 0.7 m space before fetching geometry.
+curl -fsS --compressed https://horrd.com/models/models.json \
+  | python3 -c '
+import json, sys
+for m in json.load(sys.stdin)["models"]:
+    size = m["measurementsMm"]
+    if (m["license"] == "CC0-1.0" and "bench" in m["name"].lower()
+            and size["width"] <= 1500 and size["depth"] <= 700):
+        print(m["name"], size, m["triangles"], m["page"])'
 
 # Poly Haven: models, HDRIs, textures (filter by category)
 curl -s "https://api.polyhaven.com/assets?t=models"
